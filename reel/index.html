@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #footage {
+        z-index: 1;
+      }
+      #captions {
+        z-index: 2;
+      }
+      #stickers {
+        z-index: 3;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9.74"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- The talking head: three jump cuts with punch-ins (compositions/footage.html) -->
+      <div
+        id="footage"
+        data-composition-id="footage"
+        data-composition-src="compositions/footage.html"
+        data-start="0"
+        data-duration="9.74"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Word-by-word Hebrew captions -->
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="9.74"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Hook title and keyword stickers -->
+      <div
+        id="stickers"
+        data-composition-id="stickers"
+        data-composition-src="compositions/stickers.html"
+        data-start="0"
+        data-duration="9.74"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Sound effects: pops on each sticker, a whoosh on the whip cut -->
+      <audio id="sfx-pop-age" class="clip" src="assets/sfx/pop.mp3" data-start="2.48" data-duration="0.72" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx-pop-place" class="clip" src="assets/sfx/pop.mp3" data-start="4.03" data-duration="0.72" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.86" data-duration="0.57" data-track-index="3" data-volume="0.45"></audio>
+      <audio id="sfx-pop-solar" class="clip" src="assets/sfx/pop.mp3" data-start="6.69" data-duration="0.72" data-track-index="3" data-volume="0.4"></audio>
+      <audio id="sfx-pop-mind" class="clip" src="assets/sfx/pop.mp3" data-start="7.69" data-duration="0.72" data-track-index="3" data-volume="0.4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

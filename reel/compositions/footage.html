@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    /* Untimed wrappers: GSAP punches in and pans these, never the <video>. */
+    .cut-frame {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 68%;
+    }
+    /* The source is 1440x1920 (3:4). Keep its full width so the frame can pan
+       to follow the speaker instead of losing the sides to a fixed crop. */
+    .cut-video {
+      position: absolute;
+      left: -180px;
+      top: 0;
+      width: 1440px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    #flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="footage"
+    data-width="1080"
+    data-height="1920"
+    data-layout-allow-overflow
+  >
+    <!-- Cut A: "קוראים לי יהודה אלישה" (source 1.25s to 3.10s) -->
+    <div id="frame-a" class="cut-frame" data-layout-allow-overflow>
+      <video
+        id="cut-a"
+        class="clip cut-video"
+        src="assets/footage.mp4"
+        data-start="0"
+        data-duration="1.85"
+        data-media-start="1.25"
+        data-track-index="0"
+        data-has-audio="true"
+        data-volume="1"
+        data-fade-out="0.04"
+        playsinline
+      ></video>
+    </div>
+
+    <!-- Cut B: "אני בן 28 תכף, גר בעמוקה" (source 3.92s to 7.08s, ends on the camera whip) -->
+    <div id="frame-b" class="cut-frame" data-layout-allow-overflow>
+      <video
+        id="cut-b"
+        class="clip cut-video"
+        src="assets/footage.mp4"
+        data-start="1.85"
+        data-duration="3.16"
+        data-media-start="3.92"
+        data-track-index="0"
+        data-has-audio="true"
+        data-volume="1"
+        data-fade-in="0.04"
+        data-fade-out="0.04"
+        playsinline
+      ></video>
+    </div>
+
+    <!-- Cut C: "אני מתעסק בסולארי, מטפל בתת מודע" (source 9.82s to 14.55s) -->
+    <div id="frame-c" class="cut-frame" data-layout-allow-overflow>
+      <video
+        id="cut-c"
+        class="clip cut-video"
+        src="assets/footage.mp4"
+        data-start="5.01"
+        data-duration="4.73"
+        data-media-start="9.82"
+        data-track-index="0"
+        data-has-audio="true"
+        data-volume="1"
+        data-fade-in="0.04"
+        data-fade-out="0.25"
+        playsinline
+      ></video>
+    </div>
+
+    <div id="flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Cut A: he sits farther from the lens here, so it starts tighter and pushes in.
+    tl.fromTo("#frame-a", { scale: 1.1, x: 0 }, { scale: 1.15, duration: 1.85, ease: "power1.inOut" }, 0);
+
+    // Cut B: he is close to the lens, so it lands wide; the change of framing sells the jump cut.
+    tl.fromTo("#frame-b", { scale: 1, x: 0 }, { scale: 1.02, duration: 0.62, ease: "none" }, 1.85);
+    // Snap punch on "28", then release on "תכף".
+    tl.to("#frame-b", { scale: 1.1, duration: 0.14, ease: "power4.out" }, 2.53);
+    tl.to("#frame-b", { scale: 1.02, duration: 0.16, ease: "power3.out" }, 3.35);
+    tl.to("#frame-b", { scale: 1.05, duration: 1.0, ease: "none" }, 3.51);
+    // He slides right as the phone starts to move: follow him.
+    tl.to("#frame-b", { x: -190, duration: 0.45, ease: "power2.inOut" }, 4.53);
+
+    // Whip cut into C: white flash peaks on the cut.
+    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.07, ease: "power2.in" }, 4.94);
+    tl.to("#flash", { opacity: 0, duration: 0.22, ease: "power2.out" }, 5.01);
+
+    // Cut C: comes in large and settles, slow drift, then a punch for the payoff line.
+    tl.fromTo("#frame-c", { scale: 1.2, x: 0 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 5.01);
+    tl.to("#frame-c", { scale: 1.04, duration: 2.17, ease: "none" }, 5.46);
+    tl.to("#frame-c", { scale: 1.12, duration: 0.14, ease: "power4.out" }, 7.67);
+    tl.to("#frame-c", { scale: 1.16, duration: 1.93, ease: "none" }, 7.81);
+
+    window.__timelines["footage"] = tl;
+  </script>
+</template>
